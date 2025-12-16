@@ -1,7 +1,7 @@
 window.addEventListener("click", function(event){
     const control = event.target.closest(".control");
     const counter = control.querySelector("[data-counter]");
-    if(event.target.closest(".cart")&&parseInt(counter.innerText)===1){
+    if(event.target.closest(".cart")&&parseInt(counter.innerText)===1&&event.target.dataset.action === "minus"){
         event.target.closest(".product").remove();
         toggleCartStatus();
         calcCartPrice();
@@ -68,4 +68,5 @@ function calcCartPrice(){
         priceTotal+=parseInt(item.innerText)*parseInt(amountEl.innerText);
     })
     totalPriceEl.innerText=priceTotal + " usd.";
+
 }
